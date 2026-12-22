@@ -7,16 +7,14 @@ Controls Component | Tribute to Conway's Game of Life
 
 /* IMPORT */
 import React, { ChangeEvent } from 'react';
-import Switch from '@material-ui/core/Switch';
-import FormControlLabel from '@material-ui/core/FormControlLabel';
-import { withStyles } from '@material-ui/core/styles';
-import orange from "@material-ui/core/colors/orange";
+import Switch from '@mui/material/Switch';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import { orange } from "@mui/material/colors";
 
 
 
 /* TYPING */
 interface Props {
-   classes: any;
    isClockRunning: boolean;
    tickDuration: number;
    isForecastBirthsOn: boolean;
@@ -33,26 +31,23 @@ interface Props {
 
 
 /* MATERIAL-UI STYLES */
-const styles = (theme: any) => ({
-   colorSwitchBase: {
+const switchStyles = {
+   '& .MuiSwitch-switchBase': {
       color: '#aaa',
-      "&$colorChecked": {
+      '&.Mui-checked': {
          color: orange[500],
-         "& + $colorBar": {
-         backgroundColor: orange[500]
+         '& + .MuiSwitch-track': {
+            backgroundColor: orange[500]
          }
       }
-   },
-   colorBar: {},
-   colorChecked: {}
-});
+   }
+};
 
 
 
 /* COMPONENT */
 const Controls = (props: Props) => {
    const {
-      classes,
       isClockRunning,
       tickDuration,
       isForecastBirthsOn,
@@ -145,11 +140,7 @@ const Controls = (props: Props) => {
                <Switch
                   checked={isForecastBirthsOn}
                   onChange={handleToggleForecastBirths}
-                  classes={{
-                        switchBase: classes.colorSwitchBase,
-                        checked: classes.colorChecked,
-                        track: classes.colorBar,
-                  }}
+                  sx={switchStyles}
                />
             }
             label='Forecast Births (not implemented yet)'
@@ -159,11 +150,7 @@ const Controls = (props: Props) => {
                <Switch
                   checked={isForecastDeathsOn}
                   onChange={handleToggleForecastDeaths}
-                  classes={{
-                        switchBase: classes.colorSwitchBase,
-                        checked: classes.colorChecked,
-                        track: classes.colorBar,
-                  }}
+                  sx={switchStyles}
                />
             }
             label='Forecast Deaths (not implemented yet)'
@@ -175,4 +162,4 @@ const Controls = (props: Props) => {
 
 
 /* EXPORT */
-export default withStyles(styles)(Controls);
+export default Controls;
