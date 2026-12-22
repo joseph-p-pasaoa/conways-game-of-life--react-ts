@@ -34,7 +34,7 @@ const Main = () => {
    const [isForecastDeathsOn, setIsForecastDeathsOn] = useState(false);
 
    useEffect(() => {
-      let clock: NodeJS.Timer;
+      let clock: ReturnType<typeof setInterval> | undefined;
       if (isClockRunning && tickDuration !== 0) {
          clock = setInterval(() => {
             board.advanceToNextBoardState();
